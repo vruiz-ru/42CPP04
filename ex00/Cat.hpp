@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:31:03 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/20 19:52:07 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/25 19:52:23 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,11 @@
 class Cat : public Animal
 {
   public:
-	// Forma Canónica Ortodoxa
-	Cat();
-	Cat(const Cat &other);
+		Cat();
+		Cat(const Cat &other);
 	Cat &operator=(const Cat &other);
-	~Cat();
+		virtual ~Cat();
 
-	// Sobrescribimos el comportamiento polimórfico
 	void makeSound() const;
 };
 

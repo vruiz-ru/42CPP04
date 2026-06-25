@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:31:09 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/20 19:54:11 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/25 20:01:02 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,11 @@
 class Dog : public Animal
 {
   public:
-	// Forma Canónica Ortodoxa
-	Dog();
-	Dog(const Dog &other);
+		Dog();
+		Dog(const Dog &other);
 	Dog &operator=(const Dog &other);
-	~Dog();
+		virtual ~Dog();
 
-	// Sobrescribimos el comportamiento polimórfico
 	void makeSound() const;
 };
 

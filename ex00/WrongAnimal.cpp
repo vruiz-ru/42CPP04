@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:31:13 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/20 21:33:54 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/25 20:12:18 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void WrongAnimal::makeSound(void) const
 	std::cout << "...Wrong generic sound..." << std::endl;
 }
 
-std::string WrongAnimal::getType(void) const
+std::string const &WrongAnimal::getType(void) const
 {
 	return (this->type);
 }
