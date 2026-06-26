@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:29:03 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/25 20:25:48 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/26 21:37:26 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,13 @@ int	main(void)
 	std::cout << "i is a: " << i->getType() << " " << std::endl;
 
 	std::cout << "\n--- Testing Sounds (Dynamic Binding) ---" << std::endl;
+	std::cout << "Dog pointer (j) making sound:" << std::endl;
 	j->makeSound();
+
+	std::cout << "Cat pointer (i) making sound:" << std::endl;
 	i->makeSound();
+
+	std::cout << "Generic Animal pointer (meta) making sound:" << std::endl;
 	meta->makeSound();
 
 	std::cout << "\n--- Cleaning up memory ---" << std::endl;
@@ -57,7 +62,10 @@ int	main(void)
 	assignedCat = originalCat;
 
 	std::cout << "\n--- Testing Sounds on Copies ---" << std::endl;
+	std::cout << "Copy Dog making sound:" << std::endl;
 	copyDog.makeSound();
+
+	std::cout << "Assigned Cat making sound:" << std::endl;
 	assignedCat.makeSound();
 
 	std::cout << "\n\n========== 2. WRONG ANIMAL TESTS (HEAP & STATIC BINDING) ==========" << std::endl;
@@ -65,6 +73,7 @@ int	main(void)
 	const WrongAnimal *wrongI = new WrongCat();
 
 	std::cout << "\n--- Testing Sounds (Static Binding Failure) ---" << std::endl;
+	std::cout << "WrongCat making sound:" << std::endl;
 	wrongI->makeSound();
 
 	std::cout << "\n--- Cleaning up memory (LEAK WARNING) ---" << std::endl;
@@ -73,24 +82,22 @@ int	main(void)
 
 	std::cout << "\n\n========== 3. WRONG ANIMAL TESTS (STACK VARIATIONS) ==========" << std::endl;
 
-	std::cout << "\n--- Variation A: Stack Object + Base Pointer ---" << std::endl;
+	std::cout << "\n--- Variation A: Stack Object + Pointer ---" << std::endl;
 	{
 		WrongCat stackCat;
 		WrongAnimal *ptr = &stackCat;
 
-		std::cout << "Llamando por puntero base: ";
+		std::cout << "Calling via pointer (ptr): ";
 		ptr->makeSound();
 
-		std::cout << "[Saliendo del scope: Limpieza automatica del Stack]" << std::endl;
+		std::cout << "[Stack cleanup]" << std::endl;
 
 		std::cout << "\n--- Variation B: Stack Object + Direct Access ---" << std::endl;
 		{
 			WrongCat directCat;
 
-			std::cout << "Llamando directamente al objeto: ";
+			std::cout << "Calling object directly (directCat): ";
 			directCat.makeSound();
-
-			std::cout << "[Saliendo del scope: Limpieza automatica del Stack]" << std::endl;
 		}
 
 		std::cout << "\n========== END OF PROGRAM ==========" << std::endl;

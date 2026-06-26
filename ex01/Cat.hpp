@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:31:03 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/20 22:43:10 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/26 21:45:11 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,16 @@
 class Cat : public Animal
 {
   private:
-	Brain* brain; // Puntero a Brain para demostrar composición y polimorfismo
+	Brain* brain;
 		
   public:
-	// Forma Canónica Ortodoxa
-	Cat();
-	Cat(const Cat &other);
+		Cat();
+		Cat(const Cat &other);
 	Cat &operator=(const Cat &other);
-	~Cat();
+		~Cat();
 
-	// Sobrescribimos el comportamiento polimórfico
-	void makeSound() const;
-	Brain* getBrain() const; // Getter para acceder al Brain del Cat
+	void	makeSound() const;
+	Brain*	getBrain() const;
 };
 
 #endif

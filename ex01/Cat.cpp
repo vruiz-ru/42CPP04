@@ -6,14 +6,13 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:30:59 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/20 22:45:16 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/26 21:45:30 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Cat.hpp"
 #include <iostream>
 
-// Constructor por defecto
 Cat::Cat(void)
 {
 	this->type = "Cat";
