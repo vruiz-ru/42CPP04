@@ -15,8 +15,6 @@
 
 # include <string>
 
-// FORWARD DECLARATION: Le decimos al compilador que esta clase existirá,
-// sin necesidad de hacer el #include "ICharacter.hpp" (evitando el bucle infinito).
 class	ICharacter;
 
 class AMateria
@@ -25,21 +23,15 @@ class AMateria
 	std::string _type;
 
   public:
-	// Forma Canónica
 	         AMateria();
-	         AMateria(std::string const &type); // Constructor exigido por el PDF
+	         AMateria(std::string const &type);
 	         AMateria(const AMateria &other);
 	AMateria &operator=(const AMateria &other);
 	         virtual ~AMateria();
 
-	// Getters
 	std::string const &getType() const;
-
-	// La función virtual pura que convierte la clase en abstracta
 	virtual AMateria* clone() const = 0;
-
-	// La función de uso genérica
-	virtual void use(ICharacter &target);
+	virtual void 	  use(ICharacter &target);
 };
 
 #endif

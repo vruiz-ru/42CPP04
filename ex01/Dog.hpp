@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:31:09 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/20 22:48:56 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/28 16:02:10 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,17 @@
 class Dog : public Animal
 {
   private:
-	Brain* brain; // Puntero a Brain para demostrar composición y polimorfismo	
+	Brain* brain;
 	
   public:
-	// Forma Canónica Ortodoxa
-	Dog();
-	Dog(const Dog &other);
+		Dog();
+		Dog(const Dog &other);
 	Dog &operator=(const Dog &other);
-	~Dog();
+		~Dog();
 
-	// Sobrescribimos el comportamiento polimórfico
-	void makeSound() const;
-	Brain* getBrain() const; // Getter para acceder al Brain del Dog
+	void 	makeSound() const;
+	void 			  setIdea(int index, std::string const & idea);
+    std::string const &getIdea(int index) const;
 };
 
 #endif

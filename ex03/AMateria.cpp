@@ -29,14 +29,11 @@ AMateria::AMateria(const AMateria &other) : _type(other._type)
 	std::cout << "[AMateria] Copy constructor called" << std::endl;
 }
 
-// REGLA DEL TIPO INMUTABLE: El subject prohíbe explícitamente copiar el tipo aquí
 AMateria &AMateria::operator=(const AMateria &other)
 {
 	std::cout << "[AMateria] Copy assignment operator called" << std::endl;
 	if (this != &other)
-	{
 		(void)other; 
-	}
 	return (*this);
 }
 
@@ -47,7 +44,7 @@ AMateria::~AMateria(void)
 
 std::string const &AMateria::getType(void) const
 {
-	return (this->_type);
+	return (_type);
 }
 
 void AMateria::use(ICharacter &target)

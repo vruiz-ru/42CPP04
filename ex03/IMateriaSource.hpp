@@ -19,11 +19,9 @@
 class IMateriaSource
 {
   public:
-	// Destructor virtual para asegurar que la máquina física se destruya bien
 	virtual ~IMateriaSource() {}
 
-	// Las dos funciones virtuales puras (= 0) que exige el subject
-	virtual void learnMateria(AMateria*) = 0;
+	virtual void 	  learnMateria(AMateria*) = 0;
 	virtual AMateria* createMateria(std::string const & type) = 0;
 };
 

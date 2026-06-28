@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:31:03 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/26 21:45:11 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/28 16:02:00 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,9 @@ class Cat : public Animal
 	Cat &operator=(const Cat &other);
 		~Cat();
 
-	void	makeSound() const;
-	Brain*	getBrain() const;
+	void		      makeSound() const;
+	void 			  setIdea(int index, std::string const & idea);
+    std::string const &getIdea(int index) const;
 };
 
 #endif

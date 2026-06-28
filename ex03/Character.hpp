@@ -16,7 +16,6 @@
 # include "AMateria.hpp"
 # include "ICharacter.hpp"
 
-// Estructura para el recolector de basura local infinito
 struct  TrashNode
 {
 	AMateria	*item;
@@ -27,10 +26,10 @@ class Character : public ICharacter
 {
   private:
 	std::string  _name;
-	AMateria    *_inventory[4]; // Cinturón con prefijo '_'
-	TrashNode   *_trash;        // Puntero a la lista de basura con '_'
+	AMateria    *_inventory[4];
+	TrashNode   *_trash;
 
-	void dropToTrash(AMateria *m); // Método privado auxiliar
+	void dropToTrash(AMateria *m);
 
   public:
 	          Character();

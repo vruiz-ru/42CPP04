@@ -17,7 +17,7 @@ MateriaSource::MateriaSource(void)
 {
 	std::cout << "[MateriaSource] Default constructor called" << std::endl;
 	for (int i = 0; i < 4; i++)
-		this->_templates[i] = NULL;
+		_templates[i] = NULL;
 }
 
 MateriaSource::MateriaSource(const MateriaSource &other)
@@ -26,9 +26,9 @@ MateriaSource::MateriaSource(const MateriaSource &other)
 	for (int i = 0; i < 4; i++)
 	{
 		if (other._templates[i] != NULL)
-			this->_templates[i] = other._templates[i]->clone();
+			_templates[i] = other._templates[i]->clone();
 		else
-			this->_templates[i] = NULL;
+			_templates[i] = NULL;
 	}
 }
 
@@ -39,16 +39,16 @@ MateriaSource &MateriaSource::operator=(const MateriaSource &other)
 	{
 		for (int i = 0; i < 4; i++)
 		{
-			if (this->_templates[i] != NULL)
+			if (_templates[i] != NULL)
 			{
-				delete this->_templates[i];
-				this->_templates[i] = NULL;
+				delete _templates[i];
+				_templates[i] = NULL;
 			}
 		}
 		for (int i = 0; i < 4; i++)
 		{
 			if (other._templates[i] != NULL)
-				this->_templates[i] = other._templates[i]->clone();
+				_templates[i] = other._templates[i]->clone();
 		}
 	}
 	return (*this);
@@ -59,8 +59,8 @@ MateriaSource::~MateriaSource(void)
 	std::cout << "[MateriaSource] Destructor called" << std::endl;
 	for (int i = 0; i < 4; i++)
 	{
-		if (this->_templates[i] != NULL)
-			delete this->_templates[i];
+		if (_templates[i] != NULL)
+			delete _templates[i];
 	}
 }
 
@@ -71,13 +71,13 @@ void MateriaSource::learnMateria(AMateria *m)
 		
 	for (int i = 0; i < 4; i++)
 	{
-		if (this->_templates[i] == NULL)
+		if (_templates[i] == NULL)
 		{
-			this->_templates[i] = m; // Adquisición directa del molde
+			_templates[i] = m;
+			std::cout << "MateriaSource learned [" << m->getType() << "]" << std::endl;
 			return ;                
 		}
 	}
-	// Protección: si la fábrica está llena, libera el objeto entrante para evitar leaks en el main
 	delete m; 
 }
 
@@ -85,8 +85,9 @@ AMateria *MateriaSource::createMateria(std::string const &type)
 {
 	for (int i = 0; i < 4; i++)
 	{
-		if (this->_templates[i] != NULL && this->_templates[i]->getType() == type)
-			return (this->_templates[i]->clone()); // Devuelve una copia exacta al exterior
+		if (_templates[i] != NULL && _templates[i]->getType() == type)
+			return (_templates[i]->clone());
 	}
+	std::cout << "MateriaSource: unknown type [" << type << "]" << std::endl;
 	return (NULL);
 }

@@ -28,7 +28,7 @@ Ice &Ice::operator=(const Ice &other)
 {
 	std::cout << "[Ice] Copy assignment operator called" << std::endl;
 	if (this != &other)
-		AMateria::operator=(other); // Llama al operador padre para mantener la coherencia
+		AMateria::operator=(other);
 	return (*this);
 }
 
@@ -39,7 +39,7 @@ Ice::~Ice(void)
 
 AMateria *Ice::clone() const
 {
-	return (new Ice(*this)); // Copia profunda mediante constructor de copia
+	return (new Ice(*this));
 }
 
 void Ice::use(ICharacter &target)

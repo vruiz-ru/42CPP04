@@ -23,9 +23,9 @@ class Ice : public AMateria
 	Ice &operator=(const Ice &other);
 	    ~Ice();
 
-	// Cumplimos el contrato abstracto del padre
+	
 	AMateria *clone() const;
-	void use(ICharacter &target);
+	void 	 use(ICharacter &target);
 };
 
 #endif

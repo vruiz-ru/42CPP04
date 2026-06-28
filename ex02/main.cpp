@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:29:03 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/26 22:01:05 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/28 16:12:20 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,8 @@ int main()
     std::cout << "========== 1. ABSTRACT CLASS TEST ==========" << std::endl;
     
     // ====================================================================
-    // ¡LA PRUEBA DEL EX02!
-    // Si descomentas la siguiente línea, el código no compilará:
-    // error: cannot declare variable 'meta' to be of abstract type 'AAnimal'
-    // ====================================================================
     // AAnimal* meta = new AAnimal(); 
+    // ====================================================================
     
     std::cout << "Attempting to instantiate an AAnimal is strictly forbidden now!" << std::endl;
     std::cout << "However, AAnimal POINTERS to derived classes still work perfectly:\n" << std::endl;
@@ -44,9 +41,6 @@ int main()
     delete j;
     delete i;
 
-    // ========================================================================
-    // 2. STRESS TEST: ARRAY OF AANIMALS 
-    // ========================================================================
     std::cout << "\n\n========== 2. ARRAY OF AANIMALS TEST ==========" << std::endl;
     const int arraySize = 4;
     AAnimal* animals[arraySize];
