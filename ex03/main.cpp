@@ -66,7 +66,7 @@ int	main(void)
 		std::cout << "Result: Successfully returned NULL for unknown materia." << std::endl;
 
 	std::cout << "\n--- B. Test Character (Inventory Full & Unequip Leaks) ---" << std::endl;
-	Character *cloud = new Character("Cloud");
+	Character *cloud = new Character("Super Mario");
 
 	std::cout << "Equipping 4 materias (filling inventory):" << std::endl;
 	cloud->equip(extraSrc->createMateria("ice"));
