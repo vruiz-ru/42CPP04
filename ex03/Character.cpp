@@ -53,6 +53,9 @@ Character &Character::operator=(const Character &other)
 				_inventory[i] = NULL;
 			}
 		}
+
+		emptyTrash();
+
 		for (int i = 0; i < 4; i++)
 		{
 			if (other._inventory[i] != NULL)
@@ -70,17 +73,8 @@ Character::~Character(void)
 		if (_inventory[i] != NULL)
 			delete _inventory[i];
 	}
-	
-	TrashNode *current = _trash;
-	TrashNode *next;
 
-	while (current != NULL)
-	{
-		next = current->next;
-		delete current->item;
-		delete current;
-		current = next;
-	}
+	emptyTrash();
 }
 
 std::string const &Character::getName() const
@@ -93,6 +87,12 @@ void Character::equip(AMateria *m)
 	if (m == NULL)
 		return ;
 		
+	for (int i = 0; i < 4; i++)
+	{
+		if (_inventory[i] == m)
+			return ; 
+	}
+	
 	for (int i = 0; i < 4; i++)
 	{
 		if (_inventory[i] == NULL)
@@ -130,4 +130,19 @@ void Character::dropToTrash(AMateria *m)
 	newNode->item = m;
 	newNode->next = _trash;
 	_trash = newNode;
+}
+
+void Character::emptyTrash(void)
+{
+	TrashNode *current = _trash;
+	TrashNode *next;
+
+	while (current != NULL)
+	{
+		next = current->next;
+		delete current->item;
+		delete current;
+		current = next;
+	}
+	_trash = NULL;
 }

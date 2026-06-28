@@ -30,6 +30,7 @@ class Character : public ICharacter
 	TrashNode   *_trash;
 
 	void dropToTrash(AMateria *m);
+	void emptyTrash();
 
   public:
 	          Character();

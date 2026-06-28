@@ -82,28 +82,28 @@ int	main(void)
 	cloud->unequip(1);
 
 	std::cout << "Using slots to verify 0 and 1 are empty, and 2 and 3 work:" << std::endl;
-	Character sephiroth("Sephiroth");
-	cloud->use(0, sephiroth); 
-	cloud->use(1, sephiroth); 
-	cloud->use(2, sephiroth); 
-	cloud->use(3, sephiroth); 
+	Character zelda("Zelda");
+	cloud->use(0, zelda); 
+	cloud->use(1, zelda); 
+	cloud->use(2, zelda); 
+	cloud->use(3, zelda); 
 
 	std::cout << "\n--- C. Test Deep Copy (Character) ---" << std::endl;
 	std::cout << "Cloning Cloud to a new Character 'CloneCloud'..." << std::endl;
 	Character *cloneCloud = new Character(*cloud);
 
 	std::cout << "Original Cloud uses slot 2:" << std::endl;
-	cloud->use(2, sephiroth);
+	cloud->use(2, zelda);
 	std::cout << "Clone Cloud uses slot 2:" << std::endl;
-	cloneCloud->use(2, sephiroth);
+	cloneCloud->use(2, zelda);
 
 	std::cout << "Unequipping slot 2 from original Cloud..." << std::endl;
 	cloud->unequip(2);
 
 	std::cout << "Original Cloud uses slot 2: (Should do nothing)" << std::endl;
-	cloud->use(2, sephiroth);
+	cloud->use(2, zelda);
 	std::cout << "Clone Cloud uses slot 2: (Should still work, demonstrating deep copy)" << std::endl;
-	cloneCloud->use(2, sephiroth);
+	cloneCloud->use(2, zelda);
 
 	std::cout << "\n--- Cleaning up Extra Tests ---" << std::endl;
 	delete cloud;
