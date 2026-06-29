@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:29:03 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/28 16:04:54 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/29 13:08:06 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "Animal.hpp"
 #include "Brain.hpp"
@@ -53,13 +53,12 @@ int	main(void)
 		delete animals[idx];
 	}
 
-
 	std::cout << "\n\n========== 3. DEEP COPY TEST ==========" << std::endl;
 
 	std::cout << "\n[Creating the Original Dog and modifying its brain]" << std::endl;
 	Dog originalDog;
 	originalDog.setIdea(0, "I want to bite that bone.");
-	originalDog.setIdea(1, "I have to bark at the mailman.");
+	originalDog.setIdea(1, "I have to bark at the thief.");
 
 	std::cout << "\n[Creating a Copy Dog using the Copy Constructor]" << std::endl;
 	Dog copyDog(originalDog);
@@ -69,7 +68,7 @@ int	main(void)
 	std::cout << "Idea 0 (Copy)    : " << copyDog.getIdea(0) << std::endl;
 
 	std::cout << "\n[Modifying the Original Dog's idea]" << std::endl;
-	originalDog.    setIdea(0, "Better go sleep on the couch.");
+	originalDog.setIdea(0, "I'll go to sleep on the couch.");
 
 	std::cout << "\n[Comparing Ideas after modification]" << std::endl;
 	std::cout << "Idea 0 (Original): " << originalDog.getIdea(0) << std::endl;
@@ -80,7 +79,7 @@ int	main(void)
 	assignedDog = originalDog;
 	std::cout << "Idea 0 (Assigned): " << assignedDog.getIdea(0) << std::endl;
 
-	std::cout << "\n========== END OF PROGRAM (Stack Unwinding) ==========" << std::endl;
+	std::cout << "\n========== END OF PROGRAM ==========" << std::endl;
 
 	return (0);
 }

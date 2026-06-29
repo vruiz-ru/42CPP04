@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   Dog.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:31:09 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/28 16:02:10 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/29 13:18:12 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #ifndef DOG_HPP
 # define DOG_HPP
@@ -25,9 +25,9 @@ class Dog : public Animal
 		Dog();
 		Dog(const Dog &other);
 	Dog &operator=(const Dog &other);
-		~Dog();
+		virtual ~Dog();
 
-	void 	makeSound() const;
+	virtual void	  makeSound() const;
 	void 			  setIdea(int index, std::string const & idea);
     std::string const &getIdea(int index) const;
 };

@@ -6,11 +6,11 @@
 #    By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/06/27 14:35:26 by vruiz-ru          #+#    #+#              #
-#    Updated: 2026/06/27 18:38:39 by vruiz-ru         ###   ########.fr        #
+#    Updated: 2026/06/29 13:27:18 by vruiz-ru         ###   ########.fr        #
 #                                                                              #
 #******************************************************************************#
 
-NAME        = materia
+NAME        = zelda
 CXX         = c++
 CXXFLAGS    = -Wall -Wextra -Werror -std=c++98
 RM          = rm -f

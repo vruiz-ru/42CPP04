@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 13:22:18 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/27 18:30:37 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/29 13:49:36 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -49,5 +49,5 @@ std::string const &AMateria::getType(void) const
 
 void AMateria::use(ICharacter &target)
 {
-	std::cout << "* uses an unknown materia on " << target.getName() << " *" << std::endl;
+	std::cout << "\n\033[1;33m* uses an unknown materia on " << target.getName() << " *\033[0m\n" << std::endl;
 }

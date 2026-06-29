@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 14:26:19 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/27 18:37:25 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/29 13:59:59 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -74,7 +74,7 @@ void MateriaSource::learnMateria(AMateria *m)
 		if (_templates[i] == NULL)
 		{
 			_templates[i] = m;
-			std::cout << "MateriaSource learned [" << m->getType() << "]" << std::endl;
+			std::cout << "\033[33mMateriaSource learned [" << m->getType() << "]\033[0m" << std::endl;
 			return ;                
 		}
 	}
@@ -88,6 +88,6 @@ AMateria *MateriaSource::createMateria(std::string const &type)
 		if (_templates[i] != NULL && _templates[i]->getType() == type)
 			return (_templates[i]->clone());
 	}
-	std::cout << "MateriaSource: unknown type [" << type << "]" << std::endl;
+	std::cout << "\033[33mMateriaSource: unknown type [" << type << "]\033[0m" << std::endl;
 	return (NULL);
 }

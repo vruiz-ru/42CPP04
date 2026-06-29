@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 13:42:22 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/27 18:31:38 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/29 13:49:07 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -44,5 +44,5 @@ AMateria *Ice::clone() const
 
 void Ice::use(ICharacter &target)
 {
-	std::cout << "* shoots an ice bolt at " << target.getName() << " *" << std::endl;
+	std::cout << "\n\033[1;36m* shoots an ice bolt at " << target.getName() << " *\033[0m\n" << std::endl;
 }

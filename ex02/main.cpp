@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vruiz-ru <vruiz-ru@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 19:29:03 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/28 16:12:20 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/29 13:23:17 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "AAnimal.hpp"
 #include "Dog.hpp"
@@ -24,7 +24,7 @@ int main()
     // AAnimal* meta = new AAnimal(); 
     // ====================================================================
     
-    std::cout << "Attempting to instantiate an AAnimal is strictly forbidden now!" << std::endl;
+    std::cout << "To instantiate an AAnimal is forbidden now!" << std::endl;
     std::cout << "However, AAnimal POINTERS to derived classes still work perfectly:\n" << std::endl;
 
     const AAnimal* j = new Dog();

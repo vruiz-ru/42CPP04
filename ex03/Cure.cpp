@@ -6,7 +6,7 @@
 /*   By: vruiz-ru <vruiz-ru@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 13:43:41 by vruiz-ru          #+#    #+#             */
-/*   Updated: 2026/06/27 18:32:19 by vruiz-ru         ###   ########.fr       */
+/*   Updated: 2026/06/29 13:49:21 by vruiz-ru         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -44,5 +44,5 @@ AMateria *Cure::clone() const
 
 void Cure::use(ICharacter &target)
 {
-	std::cout << "* heals " << target.getName() << "'s wounds *" << std::endl;
+	std::cout << "\n\033[1;32m* heals " << target.getName() << "'s wounds *\033[0m\n" << std::endl;
 }
